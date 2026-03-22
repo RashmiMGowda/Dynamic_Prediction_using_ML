@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Predictor</title>
+</head>
+<body>
+{% load static %}
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/javascript" href="{% static '/bootstrap/js/bootstrap.js' %}">
+    <link rel="stylesheet" type="text/javascript" href="{% static '/bootstrap/js/bootstrap.min.js' %}">
+    <link rel="stylesheet" type="text/javascript" href="{% static '/bootstrap/js/jquery.min.js' %}">
+    <link rel="stylesheet" type="text/css" href="{% static '/css/main.css' %}">
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<div class="container">
+    <h1 align="center" style="margin-top:5%;">Dynamic Analysis and Prediction<a href="{% url 'Home:login' %}"><span style="color:red;margin-left:10px;font-size:25px;">logout</span></a></h1>
+    <hr>
+    {% if error_message %}<p style="color:red;"><strong>{{error_message}}</strong></p>{% endif %}
+    <form action="{% url 'Home:featureSelection' dataid%}" method="post">{% csrf_token %}
+        <div class="row mt-4">
+            <div class="col-lg-4" align="right"><h5>Target column/output variable:</h5></div>
+            <div class="col-lg-3">
+                <select id="selected_target" name="selected_target" class="form-control" required>
+                    <option value="">-------Select feature------</option>
+                    {% for key,value in features.items %}
+                        <option value="{{value}}">{{value}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-lg-2" align="right"><h5>No of Features:</h5></div>
+            <div class="col-lg-2"><input type="number" class="form-control" name="nooffeatures" id="nooffeatures" placeholder="count of features to consider" value="0"></div>
+        </div>
+        <input type="text" name="fileName" id="fileName" value="{{fileName}}" hidden>
+        <div id="features">
+            <h3>Select the feature columns:<!-- <label><input type="checkbox" onclick="for(c in document.getElementsByName('selected_feature')) document.getElementsByName('selected_feature').item(c).checked = this.checked" /><span style="color:yellow;">select all</span></label>--></h3>
+            <div class="row">
+                <div class="col-lg-4"></div>
+                <div class="col-lg-8">
+                 {% for key,value in features.items %}
+                    <div id="{{value}}id" class="checkbox">
+                        <label for="{{value}}"><h6  align="left"><input type="checkbox" name="selected_feature" id="{{value}}" value="{{value}}">     {{value}}</h6></label>
+                        <br>
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-success mt-4" style="padding: 7px 100px;font-family: Times New Roman;">Submit</button>
+                </div>
+            </div>
+        </div>
+    <script>$("#features").hide();</script>
+</form>
+</div>
+
+<script>
+$("#selected_target").change(function(){
+    $("#features").show();
+    $("input[type='checkbox']").prop("checked", false);
+    $('input:checkbox').prop('visible',true);
+    $("input[type='checkbox']").prop("disabled", false);
+    $("#"+$("#selected_target").val()).prop("disabled", true);
+    $.ajax(
+    {
+        url: "selectfeatures/",
+        type:'GET',
+        data: { 'target_column':$("#selected_target").val(),'fileName':"{{fileName}}",'nooffeatures':$("#nooffeatures").val() },
+        success: function(selected_featres)
+        {
+            for(var i=0;i<selected_featres.length;i++){
+                $('#'+selected_featres[i]).prop('checked',true);
+            }
+        }
+    })
+});
+
+</script>
+</body>
+</html>

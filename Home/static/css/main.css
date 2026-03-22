@@ -1,0 +1,22 @@
+h1,h3 {
+  margin-top: 3%;
+  font-weight: bold;
+  color:white;
+  text-align:center;
+  font-family: Times New Roman;
+  text-shadow: 2px 2px 4px #000000;
+}
+h4,h5,h6 {
+  font-weight: bold;
+  color:white;
+  font-family: Times New Roman;
+  text-shadow: 2px 2px 4px #000000;
+}
+body {
+  background-color: #695acda6;
+}
+/*body {
+ background-image: url("../images/bg.jpg");
+ background-repeat: no-repeat;
+ background-size: 100%;
+}*/

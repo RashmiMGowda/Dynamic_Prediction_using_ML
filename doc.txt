@@ -1,0 +1,41 @@
+#installing django
+pip install django
+
+#create a project
+django-admin startproject project_name
+
+#to run server
+python manage.py runserver
+
+#to create a app
+python manage.py startapp app_name
+
+#routing
+
+#to apply any changes made left displays in output console
+python manage.py migrate
+
+#models/database
+write classes and variables which you want to that will be created in database automatically
+
+#models.py-write the code to create db
+#settings.py-include app in installed apps ['app_name.apps.app_name_in_apps.py']
+
+#apply the changes in terminal run
+python manage.py makemigrations app_name
+python manage.py sqlmigrate app_name 001
+
+run changes now
+python manage.py migrate
+
+#database API
+#to python shell
+python manage.py shell
+
+#to create superuser
+python manage.py createsuperuser
+#fill all the fieldss
+
+#to give db functionality open admin.py of particular app and type
+from .models import name
+admin.site.register(name)

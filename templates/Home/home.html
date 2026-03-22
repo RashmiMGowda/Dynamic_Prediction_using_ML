@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Predictor</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/javascript" href="{% static '/bootstrap/js/bootstrap.js' %}">
+    <link rel="stylesheet" type="text/javascript" href="{% static '/bootstrap/js/bootstrap.min.js' %}">
+    <link rel="stylesheet" type="text/javascript" href="{% static '/bootstrap/js/jquery.min.js' %}">
+    <link rel="stylesheet" type="text/css" href="{% static '/css/main.css' %}">
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+</head>
+<body>
+{% if error_message %}
+<script>alert("{{error_message}}");</script>
+{% endif %}
+<div class="container">
+    <h1 align="center" style="margin-top:5%;">Dynamic Analysis and Prediction<a href="{% url 'Home:login' %}"><span style="color:red;margin-left:10px;font-size:25px;">logout</span></a></h1>
+    <hr>
+    <div class="row">
+        <div class="form-group col-lg-3 mt-4">
+            <form action="{% url 'Home:homePage' %}" method="post" enctype="multipart/form-data" >{% csrf_token %}
+                <h4 style="margin-top: 30%;margin-bottom:10%;">Select file (.csv)</h4>
+                <div class="input-group">
+                    <div class="custom-file" >
+                        <input type="file"  class="custom-file-input" id="inputGroupFile01"
+                          aria-describedby="inputGroupFileAddon01" name="dataset" required>
+                        <label class="custom-file-label" for="inputGroupFile01">Choose file</label>
+                      </div>
+                </div>
+                <button type="submit" class="btn btn-success mt-4" style="padding: 10px 100px;">Submit</button>
+            </form>
+        </div>
+        <div class="col-lg-3 mt-1"></div>
+        <div class="col-lg-5 mt-1">
+            <h4 align="center" style="margin-top:5%;font-family: 'Times New Roman', Times, serif;">Id - Dataset</h4>
+            <ul class="list-group">
+                {% for key,value in userRepository.items %}
+                <a href="{% url 'Home:predict' key %}">
+                    <li class="list-group-item">
+                        <span style="font-size:20px;font-family: 'Times New Roman', Times, serif;">{{key}}-{{value}}</span>
+                    </li>
+                </a>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+</body>
+</html>
